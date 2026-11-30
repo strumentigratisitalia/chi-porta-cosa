@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=08b9ed43-1358-43b3-a423-ca1179c0a859
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chi porta cosa: lista per cenone e pranzo di Natale da dividere</title>
+<meta name="description" content="Organizza il cenone di Capodanno, la Vigilia o il pranzo di Natale: quantità a persona, chi porta cosa e conti divisi, in un link da mandare su WhatsApp. Gratis.">
+<link rel="canonical" href="https://chi-porta-cosa.netlify.app/">
+<meta name="theme-color" content="#4A1320">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Chi porta cosa">
+<meta property="og:title" content="Chi porta cosa al cenone? Decidetelo con un link">
+<meta property="og:description" content="Quantità a persona, divisione automatica della spesa e conti finali. Un link nel gruppo WhatsApp e ognuno sa cosa portare.">
+<meta property="og:url" content="https://chi-porta-cosa.netlify.app/">
+<meta property="og:image" content="https://chi-porta-cosa.netlify.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caprasimo&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Chi porta cosa",
+  "url": "https://chi-porta-cosa.netlify.app/",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Qualsiasi browser",
+  "inLanguage": "it",
+  "description": "Strumento gratuito per organizzare cene condivise (Vigilia, pranzo di Natale, cenone di Capodanno, cena tra amici, grigliata): calcola le quantità a persona, divide chi porta cosa bilanciando la spesa e fa i conti finali. Si condivide con un link, senza registrazione.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Come si decide chi porta cosa al cenone?", "acceptedAnswer": {"@type": "Answer", "text": "Scegli l'occasione, il numero di persone e i nomi di chi partecipa. Lo strumento calcola le quantità e divide i piatti in modo che ognuno spenda più o meno lo stesso. Poi mandi un solo link nel gruppo WhatsApp e ognuno tocca il suo nome."}},
+    {"@type": "Question", "name": "Come vengono calcolate le quantità a persona?", "acceptedAnswer": {"@type": "Answer", "text": "Partono da porzioni da ristorante di casa: per esempio 90 g di pasta, 60 g di lenticchie secche, un terzo di bottiglia di vino a testa. I bambini contano mezza porzione e niente alcol. Puoi scegliere appetito leggero, normale o abbondante."}},
+    {"@type": "Question", "name": "Bisogna registrarsi o scaricare un'app?", "acceptedAnswer": {"@type": "Answer", "text": "No. Tutto funziona nel browser e la lista viaggia dentro il link. Non c'è un database e nessuno deve creare un account."}},
+    {"@type": "Question", "name": "Come si dividono i conti alla fine?", "acceptedAnswer": {"@type": "Answer", "text": "Nella sezione Conti alla fine ognuno scrive quanto ha speso davvero. Lo strumento calcola la quota a testa e il numero minimo di bonifici o contanti per pareggiare."}}
+  ]
+}
+</script>
+<script data-goatcounter="https://strumentigratisitalia.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#crea">Vai alla lista</a>
+
+<header class="top">
+  <a class="brand" href="./">Chi porta cosa</a>
+  <nav aria-label="Pagine"><a href="quantita-a-persona/">Quantità a persona</a><a href="cosa-portare/">Cosa portare a cena</a></nav>
+</header>
+
+<main>
+  <!-- Vista della lista condivisa: compare solo quando il link contiene #p= -->
+  <section id="piano" class="piano" hidden aria-labelledby="piano-titolo">
+    <div class="wrap">
+      <p class="piano-meta" id="piano-meta"></p>
+      <h1 id="piano-titolo">La lista</h1>
+      <div class="chisei" id="chisei">
+        <h2 class="h-small">Chi sei?</h2>
+        <div class="chips" id="chisei-chips" role="group" aria-label="Scegli il tuo nome"></div>
+      </div>
+      <div class="segnaposti" id="segnaposti"></div>
+      <div id="liberi"></div>
+      <div class="azioni">
+        <a class="btn btn-wa" id="piano-wa" href="#" target="_blank" rel="noopener">Manda la lista su WhatsApp</a>
+        <button class="btn btn-ghost" type="button" id="piano-copia">Copia il link</button>
+        <button class="btn btn-ghost" type="button" id="piano-modifica">Modifica la lista</button>
+        <a class="btn btn-ghost" href="./#crea" id="piano-nuova">Crea la tua lista</a>
+      </div>
+      <p class="toast" id="piano-toast" role="status" aria-live="polite"></p>
+
+      <section class="conti" aria-labelledby="conti-titolo">
+        <h2 id="conti-titolo">Conti alla fine</h2>
+        <p>Dopo la cena scrivete quanto ha speso davvero ognuno, scontrini alla mano. Il calcolo trova la quota a testa e il minimo di passaggi di soldi per pareggiare.</p>
+        <div class="conti-grid" id="conti-input"></div>
+        <div id="conti-esito" aria-live="polite"></div>
+      </section>
+    </div>
+  </section>
+
+  <div id="sito">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1>Chi porta cosa al cenone? Decidetelo con un link.</h1>
+        <p class="lead">Dite quanti siete e chi viene. Calcoliamo quanta pasta, quante lenticchie e quante bottiglie servono, dividiamo i piatti perché ognuno spenda più o meno uguale, e alla fine facciamo i conti.</p>
+        <a class="btn btn-senape" href="#crea">Prepara la lista</a>
+        <p class="hero-note">Gratis, senza app e senza registrazione.</p>
+      </div>
+      <div class="hero-tavola" aria-hidden="true">
+        <div class="card-posto" style="--r:-3deg"><span class="nome">Giulia</span><ul><li>Lenticchie, 600 g</li><li>Cotechino, 3 pezzi</li></ul></div>
+        <div class="card-posto" style="--r:2deg"><span class="nome">Marco</span><ul><li>Spumante, 5 bottiglie</li><li>Panettone</li></ul></div>
+        <div class="card-posto" style="--r:-1deg"><span class="nome">Zia Rosa</span><ul><li>Antipasti per 10</li><li>Tombola</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="crea" class="crea" aria-labelledby="crea-titolo">
+    <div class="wrap">
+      <h2 id="crea-titolo">Prepara la lista</h2>
+
+      <form id="form" class="form" novalidate>
+        <fieldset class="blocco">
+          <legend>Che cena è?</legend>
+          <div class="occasioni" id="occasioni" role="radiogroup" aria-label="Occasione"></div>
+          <div class="riga">
+            <label class="campo"><span>Nome della cena <span class="opz">(facoltativo)</span></span>
+              <input id="titolo" type="text" maxlength="60" placeholder="Capodanno da Sara" autocomplete="off">
+            </label>
+            <label class="campo"><span>Data <span class="opz">(facoltativa)</span></span>
+              <input id="data" type="date">
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="blocco">
+          <legend>Quanti siete?</legend>
+          <div class="riga">
+            <div class="campo">
+              <label for="adulti">Adulti</label>
+              <div class="stepper"><button type="button" data-step="adulti" data-d="-1" aria-label="Un adulto in meno">−</button><input id="adulti" type="number" inputmode="numeric" min="1" max="60" value="8"><button type="button" data-step="adulti" data-d="1" aria-label="Un adulto in più">+</button></div>
+            </div>
+            <div class="campo">
+              <label for="bambini">Bambini</label>
+              <div class="stepper"><button type="button" data-step="bambini" data-d="-1" aria-label="Un bambino in meno">−</button><input id="bambini" type="number" inputmode="numeric" min="0" max="40" value="0"><button type="button" data-step="bambini" data-d="1" aria-label="Un bambino in più">+</button></div>
+            </div>
+            <div class="campo">
+              <span class="label" id="ap-label">Appetito</span>
+              <div class="seg" role="radiogroup" aria-labelledby="ap-label">
+                <label><input type="radio" name="ap" value="leggero"><span>Leggero</span></label>
+                <label><input type="radio" name="ap" value="normale" checked><span>Normale</span></label>
+                <label><input type="radio" name="ap" value="abbondante"><span>Abbondante</span></label>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="blocco">
+          <legend>Chi porta qualcosa?</legend>
+          <p class="aiuto">Scrivi i nomi delle persone o delle famiglie che portano da mangiare o da bere. Chi ospita può esserci o no.</p>
+          <div class="add-nome">
+            <label for="nuovo-nome" class="vh">Nome</label>
+            <input id="nuovo-nome" type="text" maxlength="24" placeholder="Per esempio: Luca e Anna" autocomplete="off">
+            <button class="btn btn-ghost" type="button" id="aggiungi-nome">Aggiungi</button>
+          </div>
+          <ul class="nomi" id="nomi" aria-label="Partecipanti"></ul>
+        </fieldset>
+
+        <fieldset class="blocco">
+          <legend>Il menù</legend>
+          <p class="aiuto">Le quantità sono già calcolate per il numero di persone. Togli quello che non serve, cambia le quantità o aggiungi altro.</p>
+          <div id="menu"></div>
+          <div class="add-voce">
+            <label class="campo"><span>Aggiungi dal catalogo</span>
+              <select id="catalogo"><option value="">Scegli…</option></select>
+            </label>
+            <div class="campo campo-libero">
+              <span class="label">Oppure scrivi tu</span>
+              <div class="add-nome">
+                <label for="voce-nome" class="vh">Cosa</label>
+                <input id="voce-nome" type="text" maxlength="40" placeholder="Parmigiana" autocomplete="off">
+                <label for="voce-q" class="vh">Quanto</label>
+                <input id="voce-q" type="text" maxlength="24" placeholder="2 teglie" autocomplete="off" class="corto">
+                <button class="btn btn-ghost" type="button" id="aggiungi-voce">Aggiungi</button>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="barra" id="barra">
+          <p class="totale" id="totale" aria-live="polite"></p>
+          <div class="barra-btn">
+            <button class="btn btn-ghost" type="button" id="dividi">Dividi in automatico</button>
+            <button class="btn btn-senape" type="submit">Crea il link per il gruppo</button>
+          </div>
+        </div>
+        <p class="errore" id="errore" role="alert"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="come wrap" aria-labelledby="come-titolo">
+    <h2 id="come-titolo">Come funziona</h2>
+    <ol class="passi">
+      <li><strong>Scegli la cena e quanti siete.</strong> Vigilia di pesce, pranzo di Natale, cenone di Capodanno, cena tra amici o grigliata: parti da un menù tipico già dosato.</li>
+      <li><strong>Scrivi chi partecipa e premi Dividi.</strong> Ogni piatto va a una persona, in modo che la spesa stimata sia simile per tutti. Puoi spostare qualsiasi cosa a mano.</li>
+      <li><strong>Manda il link nel gruppo.</strong> Ognuno apre la lista, tocca il suo nome e vede il suo segnaposto. A fine serata, i conti si chiudono nella stessa pagina.</li>
+    </ol>
+  </section>
+
+  <section class="faq wrap" aria-labelledby="faq-titolo">
+    <h2 id="faq-titolo">Domande frequenti</h2>
+    <details><summary>Come si decide chi porta cosa al cenone?</summary><p>Scegli l'occasione, il numero di persone e i nomi di chi partecipa. Lo strumento calcola le quantità e divide i piatti in modo che ognuno spenda più o meno lo stesso. Poi mandi un solo link nel gruppo WhatsApp e ognuno tocca il suo nome.</p></details>
+    <details><summary>Come vengono calcolate le quantità a persona?</summary><p>Partono da porzioni di casa: per esempio 90 g di pasta, 60 g di lenticchie secche, un terzo di bottiglia di vino a testa. I bambini contano mezza porzione e niente alcol. Con l'appetito leggero o abbondante il cibo scende del 20% o sale del 25%. La tabella completa è nella pagina <a href="quantita-a-persona/">quantità a persona</a>.</p></details>
+    <details><summary>Bisogna registrarsi o scaricare un'app?</summary><p>No. Tutto funziona nel browser e la lista viaggia dentro il link. Non c'è un database e nessuno deve creare un account.</p></details>
+    <details><summary>Se cambio la lista, gli altri vedono la modifica?</summary><p>La lista è dentro il link, quindi dopo una modifica va mandato il link nuovo nel gruppo. Il vecchio continua a mostrare la versione precedente.</p></details>
+    <details><summary>Come si dividono i conti alla fine?</summary><p>Nella sezione Conti alla fine ognuno scrive quanto ha speso davvero. Lo strumento calcola la quota a testa e il numero minimo di passaggi di soldi per pareggiare.</p></details>
+    <details><summary>I prezzi sono precisi?</summary><p>No, sono medie da supermercato per dare un ordine di grandezza e bilanciare la divisione. Il conto vero si fa alla fine con gli scontrini.</p></details>
+  </section>
+  </div>
+</main>
+
+<footer class="piede">
+  <div class="wrap">
+    <p>In qualità di Affiliato Amazon riceviamo un guadagno dagli acquisti idonei. I link ad Amazon sono segnalati e non cambiano il prezzo.</p>
+    <p>Per la tombola di Natale c'è anche <a href="https://latombolata.netlify.app/">La Tombolata</a>, tabellone e cartelle gratis.</p>
+    <p><a href="privacy/">Privacy</a></p>
+  </div>
+</footer>
+
+<script src="dati.js"></script>
+<script src="codec.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="08b9ed43-1358-43b3-a423-ca1179c0a859" data-app-host="app.netlify.com" data-account-tier="free"></script>
