@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /privacy/
+
+Sitemap: https://chi-porta-cosa.netlify.app/sitemap.xml
