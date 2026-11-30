@@ -1,0 +1,9 @@
+# Chi porta cosa
+
+> Strumento gratuito in italiano per organizzare una cena o un pranzo condiviso (Vigilia, pranzo di Natale, cenone di Capodanno, cena tra amici, grigliata): calcola le quantità per il numero di persone, divide piatti e bevande tra i partecipanti e crea un link da mandare nel gruppo WhatsApp. Niente registrazione: la lista sta tutta nel link.
+
+## Pagine
+
+- [Strumento](https://chi-porta-cosa.netlify.app/): scegli l'occasione, quanti siete e chi viene; la lista viene divisa in automatico e si può modificare. Alla fine fa anche i conti di chi deve soldi a chi.
+- [Quantità a persona](https://chi-porta-cosa.netlify.app/quantita-a-persona/): tabella con le dosi a testa (pasta, lenticchie, cotechino, pesce della Vigilia, spumante, panettone) e calcolo per il proprio numero di persone.
+- [Cosa portare a cena](https://chi-porta-cosa.netlify.app/cosa-portare/): idee su cosa portare a una cena da amici, a Capodanno e a Natale.
