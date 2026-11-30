@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=08b9ed43-1358-43b3-a423-ca1179c0a859
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantità a persona per cenoni e pranzi: pasta, lenticchie, spumante</title>
+<meta name="description" content="Quanta pasta, quante lenticchie, quanto spumante e quanto pesce a persona per il cenone di Capodanno, la Vigilia e il pranzo di Natale. Tabella con calcolo per il vostro numero.">
+<link rel="canonical" href="https://chi-porta-cosa.netlify.app/quantita-a-persona/">
+<meta name="theme-color" content="#4A1320">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Chi porta cosa">
+<meta property="og:title" content="Quantità a persona: la tabella per cenoni e pranzi">
+<meta property="og:description" content="Pasta, lenticchie, cotechino, pesce, spumante e panettone: quanto ne serve a testa, con il calcolo per il vostro numero di persone.">
+<meta property="og:url" content="https://chi-porta-cosa.netlify.app/quantita-a-persona/">
+<meta property="og:image" content="https://chi-porta-cosa.netlify.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caprasimo&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Quanta pasta a persona?", "acceptedAnswer": {"@type": "Answer", "text": "Per un primo in un pranzo con più portate bastano 80-90 g di pasta secca a persona. Se la pasta è il piatto principale si sale a 100-120 g. Per la pasta fresca all'uovo si contano circa 120 g, per i tortellini in brodo 100 g."}},
+    {"@type": "Question", "name": "Quante lenticchie a persona a Capodanno?", "acceptedAnswer": {"@type": "Answer", "text": "Con il cotechino bastano 50-60 g di lenticchie secche a persona, che da cotte diventano circa il triplo. Un cotechino da 500 g basta per 4 persone."}},
+    {"@type": "Question", "name": "Quanto spumante a persona per Capodanno?", "acceptedAnswer": {"@type": "Answer", "text": "Per il brindisi di mezzanotte e il dessert conviene contare mezza bottiglia a testa per gli adulti: una bottiglia da 75 cl riempie 6-7 flûte. Per una cena normale basta un terzo di bottiglia."}},
+    {"@type": "Question", "name": "Quanto pesce a persona per la Vigilia?", "acceptedAnswer": {"@type": "Answer", "text": "Con più portate di pesce: circa 150 g di baccalà, 200 g di frittura, 120-150 g di frutti di mare per il primo e 40 g di salmone per l'antipasto a persona."}},
+    {"@type": "Question", "name": "Come si contano i bambini?", "acceptedAnswer": {"@type": "Answer", "text": "Un bambino sotto i 10 anni mangia circa metà porzione. Non beve alcolici ma beve più bibite."}}
+  ]
+}
+</script>
+<script data-goatcounter="https://strumentigratisitalia.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+.t-cat { background: var(--lino); color: var(--oliva); }
+.scala { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem 1rem; margin: 1.5rem 0 0; }
+.scala input { width: 6rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#tabella">Vai alla tabella</a>
+<header class="top">
+  <a class="brand" href="../">Chi porta cosa</a>
+  <nav aria-label="Pagine"><a href="./" aria-current="page">Quantità a persona</a><a href="../cosa-portare/">Cosa portare a cena</a></nav>
+</header>
+<main class="pagina wrap">
+  <h1>Quantità a persona per cenoni e pranzi delle feste</h1>
+  <p>Quanta pasta, quante lenticchie, quante bottiglie. Sono le dosi che usiamo nello strumento per calcolare la spesa: porzioni da pranzo di casa con più portate, non da piatto unico. I bambini contano mezza porzione e non bevono alcolici.</p>
+
+  <div class="scala">
+    <label class="campo" for="quanti">Siete in</label>
+    <input id="quanti" type="number" min="1" max="80" value="12" inputmode="numeric">
+    <span>adulti. L'ultima colonna si aggiorna da sola.</span>
+  </div>
+
+  <div class="tabella-wrap" id="tabella" tabindex="0" role="region" aria-label="Tabella delle quantità a persona">
+  <table>
+    <caption class="vh">Quantità consigliate a persona e per gruppi</caption>
+    <thead><tr><th scope="col">Cosa</th><th scope="col">A persona</th><th scope="col" class="num">Per 8 adulti</th><th scope="col" class="num" id="col-n">Per 12 adulti</th></tr></thead>
+    <tbody>
+<tr><th colspan="4" scope="colgroup" class="t-cat">Antipasti</th></tr>
+<tr data-id="affettati"><th scope="row">Affettati misti</th><td>70 g</td><td class="num">600 g</td><td class="num" data-n>850 g</td></tr>
+<tr data-id="formaggi"><th scope="row">Formaggi</th><td>60 g</td><td class="num">500 g</td><td class="num" data-n>750 g</td></tr>
+<tr data-id="tartine"><th scope="row">Tartine e crostini</th><td>4 a testa</td><td class="num">32 pezzi</td><td class="num" data-n>48 pezzi</td></tr>
+<tr data-id="salmone"><th scope="row">Salmone affumicato</th><td>40 g</td><td class="num">350 g</td><td class="num" data-n>500 g</td></tr>
+<tr data-id="insmare"><th scope="row">Insalata di mare</th><td>100 g</td><td class="num">800 g</td><td class="num" data-n>1,2 kg</td></tr>
+<tr><th colspan="4" scope="colgroup" class="t-cat">Primi</th></tr>
+<tr data-id="pasta"><th scope="row">Pasta <span class="u">(secca)</span></th><td>90 g</td><td class="num">750 g</td><td class="num" data-n>1,1 kg</td></tr>
+<tr data-id="pastamare"><th scope="row">Pasta per gli spaghetti allo scoglio <span class="u">(secca)</span></th><td>90 g</td><td class="num">750 g</td><td class="num" data-n>1,1 kg</td></tr>
+<tr data-id="lasagne"><th scope="row">Lasagne <span class="u">(teglia da 6 porzioni)</span></th><td>una teglia ogni 6 persone</td><td class="num">2 teglie</td><td class="num" data-n>2 teglie</td></tr>
+<tr data-id="tortellini"><th scope="row">Tortellini in brodo</th><td>100 g</td><td class="num">800 g</td><td class="num" data-n>1,2 kg</td></tr>
+<tr data-id="vongole"><th scope="row">Vongole e frutti di mare</th><td>150 g</td><td class="num">1,2 kg</td><td class="num" data-n>1,8 kg</td></tr>
+<tr><th colspan="4" scope="colgroup" class="t-cat">Secondi</th></tr>
+<tr data-id="baccala"><th scope="row">Baccalà</th><td>150 g</td><td class="num">1,2 kg</td><td class="num" data-n>1,8 kg</td></tr>
+<tr data-id="frittura"><th scope="row">Frittura di pesce</th><td>200 g</td><td class="num">1,6 kg</td><td class="num" data-n>2,4 kg</td></tr>
+<tr data-id="gamberoni"><th scope="row">Gamberoni</th><td>120 g</td><td class="num">1 kg</td><td class="num" data-n>1,45 kg</td></tr>
+<tr data-id="arrosto"><th scope="row">Arrosto</th><td>200 g</td><td class="num">1,6 kg</td><td class="num" data-n>2,4 kg</td></tr>
+<tr data-id="cotechino"><th scope="row">Cotechino <span class="u">(da 500 g)</span></th><td>uno ogni 4 persone</td><td class="num">2 pezzi</td><td class="num" data-n>3 pezzi</td></tr>
+<tr data-id="lenticchie"><th scope="row">Lenticchie <span class="u">(secche)</span></th><td>60 g</td><td class="num">500 g</td><td class="num" data-n>750 g</td></tr>
+<tr data-id="salsicce"><th scope="row">Salsicce</th><td>150 g</td><td class="num">1,2 kg</td><td class="num" data-n>1,8 kg</td></tr>
+<tr data-id="costine"><th scope="row">Costine di maiale</th><td>250 g</td><td class="num">2 kg</td><td class="num" data-n>3 kg</td></tr>
+<tr><th colspan="4" scope="colgroup" class="t-cat">Contorni</th></tr>
+<tr data-id="patate"><th scope="row">Patate al forno</th><td>200 g</td><td class="num">1,6 kg</td><td class="num" data-n>2,4 kg</td></tr>
+<tr data-id="verdure"><th scope="row">Verdure grigliate</th><td>150 g</td><td class="num">1,2 kg</td><td class="num" data-n>1,8 kg</td></tr>
+<tr data-id="insalata"><th scope="row">Insalata</th><td>60 g</td><td class="num">500 g</td><td class="num" data-n>750 g</td></tr>
+<tr data-id="pane"><th scope="row">Pane</th><td>80 g</td><td class="num">650 g</td><td class="num" data-n>1 kg</td></tr>
+<tr><th colspan="4" scope="colgroup" class="t-cat">Dolci</th></tr>
+<tr data-id="panettone"><th scope="row">Panettone <span class="u">(da 1 kg)</span></th><td>uno ogni 8 persone</td><td class="num">1 pezzo</td><td class="num" data-n>2 pezzi</td></tr>
+<tr data-id="pandoro"><th scope="row">Pandoro <span class="u">(da 1 kg)</span></th><td>uno ogni 10 persone</td><td class="num">1 pezzo</td><td class="num" data-n>2 pezzi</td></tr>
+<tr data-id="torrone"><th scope="row">Torrone</th><td>30 g</td><td class="num">250 g</td><td class="num" data-n>400 g</td></tr>
+<tr data-id="fruttasecca"><th scope="row">Frutta secca</th><td>40 g</td><td class="num">350 g</td><td class="num" data-n>500 g</td></tr>
+<tr data-id="struffoli"><th scope="row">Struffoli</th><td>80 g</td><td class="num">650 g</td><td class="num" data-n>1 kg</td></tr>
+<tr data-id="dolce"><th scope="row">Dolce o torta <span class="u">(torta da 8 fette)</span></th><td>uno ogni 8 persone</td><td class="num">1 pezzo</td><td class="num" data-n>2 pezzi</td></tr>
+<tr data-id="frutta"><th scope="row">Frutta</th><td>200 g</td><td class="num">1,6 kg</td><td class="num" data-n>2,4 kg</td></tr>
+<tr><th colspan="4" scope="colgroup" class="t-cat">Da bere</th></tr>
+<tr data-id="acqua"><th scope="row">Acqua <span class="u">(da 1,5 L)</span></th><td>una bottiglia ogni 2 persone</td><td class="num">5 bottiglie</td><td class="num" data-n>8 bottiglie</td></tr>
+<tr data-id="bibite"><th scope="row">Bibite <span class="u">(da 1,5 L)</span></th><td>una bottiglia ogni 4 persone</td><td class="num">2 bottiglie</td><td class="num" data-n>3 bottiglie</td></tr>
+<tr data-id="vinorosso"><th scope="row">Vino rosso</th><td>una bottiglia ogni 3 persone</td><td class="num">3 bottiglie</td><td class="num" data-n>4 bottiglie</td></tr>
+<tr data-id="vinobianco"><th scope="row">Vino bianco</th><td>una bottiglia ogni 4 persone</td><td class="num">2 bottiglie</td><td class="num" data-n>3 bottiglie</td></tr>
+<tr data-id="spumante"><th scope="row">Spumante</th><td>una bottiglia ogni 3 persone</td><td class="num">3 bottiglie</td><td class="num" data-n>4 bottiglie</td></tr>
+<tr data-id="birra"><th scope="row">Birra <span class="u">(bottiglie da 33 cl)</span></th><td>1 a testa</td><td class="num">8 pezzi</td><td class="num" data-n>12 pezzi</td></tr>
+<tr data-id="amaro"><th scope="row">Amaro o limoncello</th><td>una bottiglia ogni 20 persone</td><td class="num">1 bottiglia</td><td class="num" data-n>1 bottiglia</td></tr>
+<tr><th colspan="4" scope="colgroup" class="t-cat">Per la tavola</th></tr>
+<tr data-id="carbonella"><th scope="row">Carbonella <span class="u">(sacco da 3 kg)</span></th><td>un sacco ogni 6 persone</td><td class="num">2 sacchi</td><td class="num" data-n>2 sacchi</td></tr>
+<tr data-id="piatti"><th scope="row">Piatti</th><td>3 a testa</td><td class="num">24 pezzi</td><td class="num" data-n>36 pezzi</td></tr>
+<tr data-id="bicchieri"><th scope="row">Bicchieri</th><td>3 a testa</td><td class="num">24 pezzi</td><td class="num" data-n>36 pezzi</td></tr>
+<tr data-id="tovaglioli"><th scope="row">Tovaglioli</th><td>3 a testa</td><td class="num">24 pezzi</td><td class="num" data-n>36 pezzi</td></tr>
+<tr data-id="tovaglia"><th scope="row">Tovaglia <span class="u">(una ogni 8 posti)</span></th><td>uno ogni 8 persone</td><td class="num">1 pezzo</td><td class="num" data-n>2 pezzi</td></tr>
+<tr data-id="cotillon"><th scope="row">Kit cotillon <span class="u">(kit da 10)</span></th><td>uno ogni 10 persone</td><td class="num">1 pezzo</td><td class="num" data-n>2 pezzi</td></tr>
+<tr data-id="tombola"><th scope="row">Tombola o gioco da tavolo</th><td>una per tavolata</td><td class="num">1 pezzo</td><td class="num" data-n>1 pezzo</td></tr>
+<tr data-id="carte"><th scope="row">Carte da gioco</th><td>una per tavolata</td><td class="num">1 pezzo</td><td class="num" data-n>1 pezzo</td></tr>
+
+    </tbody>
+  </table>
+  </div>
+
+  <div class="cta-box">
+    <h2>Fatelo fare a noi, nome per nome</h2>
+    <p>Scegliete la cena, quanti siete e chi viene: lo strumento calcola tutto questo e divide i piatti tra i partecipanti. Un link nel gruppo e ognuno sa cosa portare.</p>
+    <a class="btn btn-senape" href="../#crea">Prepara la lista</a>
+  </div>
+
+  <h2>Quanta pasta a persona</h2>
+  <p>In un pranzo con antipasto, primo e secondo bastano 80-90 g di pasta secca a testa. Se la pasta è il piatto forte della serata, salite a 100-120 g. La pasta fresca all'uovo pesa di più: contate 120 g. Per i tortellini in brodo di Natale vanno bene 100 g a persona, 80 g se dopo c'è il bollito.</p>
+
+  <h2>Quante lenticchie e quanto cotechino a Capodanno</h2>
+  <p>Le lenticchie si comprano secche e da cotte triplicano di peso: 50-60 g a persona sono una porzione giusta accanto al cotechino. Un cotechino precotto da 500 g fa 4 porzioni, uno zampone da 1 kg circa 7. Se il cenone ha già molte portate, mezza porzione a testa basta per il rito di mezzanotte.</p>
+
+  <h2>Quanto spumante a persona</h2>
+  <p>Una bottiglia da 75 cl riempie 6-7 flûte. Per una cena normale basta un terzo di bottiglia per adulto, ma a Capodanno tra brindisi e dolce si arriva a mezza bottiglia. Per il vino a tavola contate un terzo di bottiglia a testa tra rosso e bianco, e un litro abbondante d'acqua.</p>
+
+  <h2>Quanto pesce per la Vigilia</h2>
+  <p>La cena della Vigilia di solito ha più portate di pesce, quindi le singole porzioni sono più piccole: 40 g di salmone o 100 g di insalata di mare per l'antipasto, 150 g di vongole e frutti di mare per gli spaghetti, poi 150 g di baccalà oppure 200 g di frittura. Il baccalà si pesa già ammollato.</p>
+
+  <h2>Dolci delle feste</h2>
+  <p>Un panettone o un pandoro da 1 kg fa 8-10 fette. Se ci sono entrambi, uno ogni 8-10 persone in tutto è più che sufficiente, perché arrivano a fine pasto. Per torrone e frutta secca bastano 30-40 g a testa.</p>
+</main>
+<footer class="piede">
+  <div class="wrap">
+    <p>Le dosi sono indicative e partono da porzioni medie di casa. In qualità di Affiliato Amazon riceviamo un guadagno dagli acquisti idonei.</p>
+    <p><a href="../privacy/">Privacy</a></p>
+  </div>
+</footer>
+<script src="../dati.js"></script>
+<script>
+(function () {
+  var inp = document.getElementById('quanti'), col = document.getElementById('col-n');
+  function agg() {
+    var n = Math.min(80, Math.max(1, parseInt(inp.value, 10) || 1));
+    col.textContent = 'Per ' + n + (n === 1 ? ' adulto' : ' adulti');
+    document.querySelectorAll('tr[data-id]').forEach(function (tr) {
+      var id = tr.dataset.id;
+      tr.querySelector('[data-n]').textContent = CPC.formatta(id, CPC.quanto(id, n, 0, 'normale', 'amici')).replace(/ \(.*\)$/, '');
+    });
+  }
+  inp.addEventListener('input', agg);
+})();
+</script>
+</body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="08b9ed43-1358-43b3-a423-ca1179c0a859" data-app-host="app.netlify.com" data-account-tier="free"></script>
